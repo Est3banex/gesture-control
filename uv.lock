@@ -1,0 +1,55 @@
+version = 1
+revision = 5
+requires-python = "==3.12.*"
+
+[manifest]
+members = [
+    "gesture-agent",
+    "gesture-control",
+    "gesture-core",
+    "gesture-engine",
+    "gesture-training",
+]
+
+[[package]]
+name = "gesture-agent"
+version = "0.1.0"
+source = { editable = "packages/agent" }
+dependencies = [
+    { name = "gesture-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "gesture-core", editable = "packages/core" }]
+
+[[package]]
+name = "gesture-control"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "gesture-core"
+version = "0.1.0"
+source = { editable = "packages/core" }
+
+[[package]]
+name = "gesture-engine"
+version = "0.1.0"
+source = { editable = "packages/engine" }
+dependencies = [
+    { name = "gesture-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "gesture-core", editable = "packages/core" }]
+
+[[package]]
+name = "gesture-training"
+version = "0.1.0"
+source = { editable = "packages/training" }
+dependencies = [
+    { name = "gesture-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "gesture-core", editable = "packages/core" }]
