@@ -1,0 +1,14 @@
+# Entorno virtual: se recrea con uv, no se versiona
+.venv/
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Herramientas de calidad
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# El modelo de MediaPipe se descarga en el build y se verifica con el hash
+models/*.task
