@@ -17,3 +17,7 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 gesture-core = { workspace = true }
+
+[tool.pytest.ini.options]
+testpaths =["packages"]
+addopts = "--import-mode=importlib"
