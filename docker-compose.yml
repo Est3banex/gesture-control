@@ -1,0 +1,12 @@
+services:
+  engine:
+    build:
+      context: .                              # la raíz: el build necesita core, uv.lock y el hash
+      dockerfile: packages/engine/Dockerfile
+    image: gesture-engine:dev
+    ports:
+      - "127.0.0.1:8765:8765"                 # solo accesible desde tu PC
+    restart: unless-stopped                   # si se cae, Docker lo levanta de nuevo
+    read_only: true                           # el contenedor no puede modificar sus archivos
+    tmpfs:
+      - /tmp                                  # única carpeta escribible, en memoria

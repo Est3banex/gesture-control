@@ -1,0 +1,30 @@
+# Imagen del motor: Python 3.12 mínimo + modelo verificado + paquete engine.
+FROM python:3.12-slim-bookworm
+
+# uv con versión fija, copiado desde su imagen oficial
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
+
+# --- Modelo de MediaPipe: casi nunca cambia, va en una capa temprana ---
+ARG MODEL_URL=https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full/resolve/main/hand_landmarker.task
+COPY models/hand_landmarker.sha256 /tmp/model.sha256
+ADD ${MODEL_URL} /opt/models/hand_landmarker.task
+# Si la huella no coincide, el build falla y no se crea la imagen
+RUN expected="$(cut -d' ' -f1 /tmp/model.sha256 | tr -d '\r' | tr 'A-F' 'a-f')" \
+ && echo "${expected}  /opt/models/hand_landmarker.task" | sha256sum -c -
+
+# --- Dependencias y código: solo el paquete engine (y core, que viene con él) ---
+WORKDIR /app
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never
+COPY pyproject.toml uv.lock ./
+COPY packages ./packages
+RUN uv sync --frozen --no-dev --package gesture-engine
+
+# --- Ejecutar sin privilegios de administrador ---
+RUN useradd --create-home --uid 1000 engine
+USER engine
+
+ENV PATH="/app/.venv/bin:$PATH"
+EXPOSE 8765
+CMD ["uvicorn", "gesture_engine.server:app", "--host", "0.0.0.0", "--port", "8765"]

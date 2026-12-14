@@ -1,2 +1,1 @@
-def hello() -> str:
-    return "Hello from gesture-core!"
+"""Código compartido entre agente, motor y entrenamiento."""

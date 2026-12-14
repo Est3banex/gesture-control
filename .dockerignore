@@ -1,0 +1,9 @@
+.git
+.venv
+.dvc
+data
+**/__pycache__
+**/.pytest_cache
+**/tests
+*.md
+models/*.task
