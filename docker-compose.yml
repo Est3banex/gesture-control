@@ -9,4 +9,6 @@ services:
     restart: unless-stopped                   # si se cae, Docker lo levanta de nuevo
     read_only: true                           # el contenedor no puede modificar sus archivos
     tmpfs:
-      - /tmp                                  # única carpeta escribible, en memoria
+      - /tmp
+    environment:
+      GESTURE_TOKEN: ${GESTURE_TOKEN:?falta GESTURE_TOKEN en .env}

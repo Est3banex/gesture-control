@@ -12,3 +12,5 @@ __pycache__/
 
 # El modelo de MediaPipe se descarga en el build y se verifica con el hash
 models/*.task
+
+.env
